@@ -3,33 +3,136 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Lost Dog Contact — Jia Li Jiang</title>
+  <title data-i18n="title">Found Apple? Please contact:</title>
   <style>
-    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:20px;background:#fefefe}
-    .card{max-width:520px;margin:0 auto;padding:18px;border-radius:10px;border:1px solid #ddd;box-shadow:0 2px 6px rgba(0,0,0,0.08);text-align:center}
-    h1{font-size:1.3rem;margin:0 0 10px}
-    h2{margin:0 0 8px}
+    :root{--bg:#fefefe;--card:#fff;--border:#e5e5e5}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,"Noto Sans",sans-serif;margin:20px;background:var(--bg)}
+    .wrap{max-width:560px;margin:0 auto}
+    .langbar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+    .langbar button{border:1px solid var(--border);background:var(--card);padding:6px 10px;border-radius:8px;cursor:pointer}
+    .langbar button.active{font-weight:600}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.06);padding:18px;text-align:center}
+    h1{font-size:1.25rem;margin:4px 0 10px}
+    h2{margin:2px 0 10px}
     p{margin:6px 0}
     img{max-width:100%;border-radius:10px;margin:12px 0}
-    .big{display:block;width:100%;padding:12px 16px;font-size:1.1rem;border:none;border-radius:8px;margin-top:14px;text-align:center;text-decoration:none;color:white;background:#0073e6}
+    .big{display:block;width:100%;padding:12px 16px;font-size:1.05rem;border:none;border-radius:10px;margin-top:12px;text-align:center;text-decoration:none;color:#fff;background:#0073e6}
     .big:active{background:#005bb5}
-    .note{color:#b00;font-weight:bold;margin-top:8px}
+    .note{color:#b00;font-weight:700;margin-top:8px}
+    .small{font-size:.9rem;color:#444}
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Found Apple? Please contact:</h1>
-    
-    <img src="dog.png" alt="Photo of lost dog">
-    <h2>Jia Li Jiang</h2>
-    <p><strong>Address:</strong> 3780 The Boulevard, Westmount</p>
-    <p><strong>Phone:</strong> <a href="tel:+15149967789">+1 (514) 996-7789</a></p>
-    <p><strong>Email:</strong> <a href="mailto:jiangjl92113@gmail.com">jiangjl92113@gmail.com</a></p>
-    <p class="note">IF FOUND PLEASE CALL THIS NUMBER</p>
-    <a class="big" href="tel:+15149967789">📞 Call Now</a>
-    <a class="big" href="mailto:jiangjl92113@gmail.com">✉️ Send Email</a>
+  <div class="wrap">
+    <div class="langbar" aria-label="Language selector">
+      <button id="btn-en" data-lang="en" aria-pressed="true" data-i18n="langEn">English</button>
+      <button id="btn-fr" data-lang="fr" aria-pressed="false" data-i18n="langFr">Français</button>
+      <button id="btn-zh" data-lang="zh" aria-pressed="false" data-i18n="langZh">中文</button>
+    </div>
+
+    <div class="card">
+      <h1 data-i18n="heading">Found Apple? Please contact:</h1>
+      <img src="dog.png" alt="Photo of Apple device" id="dogphoto">
+      <h2 id="owner">Jia Li Jiang</h2>
+
+      <p class="small"><strong data-i18n="addressLabel">Address:</strong> <span id="addr">3780 The Boulevard</span></p>
+      <p class="small"><strong data-i18n="phoneLabel">Phone:</strong> <a id="tel" href="tel:+15149967789">+1 (514) 996-7789</a></p>
+      <p class="small"><strong data-i18n="emailLabel">Email:</strong> <a id="mail" href="mailto:jiangjl92113@gmail.com">jiangjl92113@gmail.com</a></p>
+
+      <p class="note" data-i18n="alert">IF FOUND PLEASE CALL THIS NUMBER</p>
+
+      <a class="big" id="callBtn" href="tel:+15149967789" data-i18n="callNow">📞 Call Now</a>
+      <a class="big" id="mailBtn" href="mailto:jiangjl92113@gmail.com" data-i18n="sendEmail">✉️ Send Email</a>
+    </div>
   </div>
+
+  <script>
+    // Translations
+    const i18n = {
+      en: {
+        title: "Found Apple? Please contact:",
+        heading: "Found Apple? Please contact:",
+        addressLabel: "Address:",
+        phoneLabel: "Phone:",
+        emailLabel: "Email:",
+        alert: "IF FOUND PLEASE CALL THIS NUMBER",
+        callNow: "📞 Call Now",
+        sendEmail: "✉️ Send Email",
+        langEn: "English",
+        langFr: "Français",
+        langZh: "中文",
+      },
+      fr: {
+        title: "Vous avez trouvé Apple ? Veuillez contacter :",
+        heading: "Vous avez trouvé Apple ? Veuillez contacter :",
+        addressLabel: "Adresse :",
+        phoneLabel: "Téléphone :",
+        emailLabel: "Courriel :",
+        alert: "S'IL VOUS PLAÎT, APPELEZ CE NUMÉRO",
+        callNow: "📞 Appeler",
+        sendEmail: "✉️ Envoyer un courriel",
+        langEn: "English",
+        langFr: "Français",
+        langZh: "中文",
+      },
+      zh: {
+        title: "找到苹果？请联系：",
+        heading: "找到苹果？请联系：",
+        addressLabel: "地址：",
+        phoneLabel: "电话：",
+        emailLabel: "电子邮件：",
+        alert: "如果捡到，请拨打此号码",
+        callNow: "📞 立即拨打",
+        sendEmail: "✉️ 发送邮件",
+        langEn: "English",
+        langFr: "Français",
+        langZh: "中文",
+      }
+    };
+
+    // Generic translator: updates ALL [data-i18n] elements
+    function applyTranslations(dict){
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] != null) el.textContent = dict[key];
+      });
+      document.title = dict.title || document.title;
+    }
+
+    function setLang(lang){
+      const dict = i18n[lang] || i18n.en;
+      applyTranslations(dict);
+      document.documentElement.lang = (lang === "zh" ? "zh-CN" : lang);
+
+      // button state
+      const btnEn = document.getElementById("btn-en");
+      const btnFr = document.getElementById("btn-fr");
+      const btnZh = document.getElementById("btn-zh");
+      btnEn.classList.toggle("active", lang==="en");
+      btnFr.classList.toggle("active", lang==="fr");
+      btnZh.classList.toggle("active", lang==="zh");
+      btnEn.setAttribute("aria-pressed", String(lang==="en"));
+      btnFr.setAttribute("aria-pressed", String(lang==="fr"));
+      btnZh.setAttribute("aria-pressed", String(lang==="zh"));
+
+      // remember + reflect in URL
+      localStorage.setItem("lang", lang);
+      const url = new URL(location);
+      url.searchParams.set("lang", lang);
+      history.replaceState({}, "", url);
+    }
+
+    // Click handlers
+    document.getElementById("btn-en").addEventListener("click", ()=> setLang("en"));
+    document.getElementById("btn-fr").addEventListener("click", ()=> setLang("fr"));
+    document.getElementById("btn-zh").addEventListener("click", ()=> setLang("zh"));
+
+    // Initial language: ?lang= > saved > browser
+    const urlLang = new URL(location).searchParams.get("lang");
+    const saved = localStorage.getItem("lang");
+    const browser = (navigator.language || "en").toLowerCase();
+    const byBrowser = browser.startsWith("fr") ? "fr" : (browser.startsWith("zh") ? "zh" : "en");
+    setLang(urlLang || saved || byBrowser);
+  </script>
 </body>
 </html>
-
-
